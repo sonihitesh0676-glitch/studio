@@ -36,7 +36,7 @@ export const MOCK_RATES: Record<string, number> = {
   CAD: 1.36,
   CHF: 0.90,
   CNY: 7.23,
-  INR: 83.31,
+  INR: 95.97, // Updated rate
   BRL: 5.06,
   ZAR: 18.81,
   MXN: 16.48,
