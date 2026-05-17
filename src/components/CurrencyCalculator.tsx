@@ -1,3 +1,4 @@
+
 "use client";
 
 import React, { useState, useEffect, useCallback } from "react";
@@ -8,9 +9,10 @@ import { Button } from "@/components/ui/button";
 import { MarketInsights } from "./MarketInsights";
 
 export function CurrencyCalculator() {
+  // Default to USD (index 0) and INR (index 8)
   const [from, setFrom] = useState<CurrencyInfo>(CURRENCIES[0]);
-  const [to, setTo] = useState<CurrencyInfo>(CURRENCIES[1]);
-  const [displayValue, setDisplayValue] = useState<string>("1000");
+  const [to, setTo] = useState<CurrencyInfo>(CURRENCIES[8]);
+  const [displayValue, setDisplayValue] = useState<string>("1");
   const [result, setResult] = useState<number>(0);
   const [lastUpdated, setLastUpdated] = useState<string>("");
 
