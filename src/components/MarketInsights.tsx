@@ -20,7 +20,7 @@ export function MarketInsights({ currencies }: MarketInsightsProps) {
     try {
       const result = await aiMarketInsightsTool({
         currencies: currencies.map(c => c.code),
-        economicNews: "Markets are reacting to potential monetary policy shifts. Inflation data remains the key driver for core pairs, while emerging markets show localized volatility. Supply chain stabilizations are improving trade balances for exporting nations."
+        economicNews: "Central banks are monitoring inflation closely. Market participants expect interest rate adjustments in the coming quarter. Geopolitical factors continue to influence commodity prices and trade flows."
       });
       setInsights(result);
     } catch (error) {
@@ -31,71 +31,68 @@ export function MarketInsights({ currencies }: MarketInsightsProps) {
   };
 
   return (
-    <div className="mt-16 space-y-8">
-      <div className="flex items-center justify-between">
-        <div className="flex items-center gap-3">
-          <div className="p-2 rounded-lg bg-accent/10 border border-accent/20">
-            <Activity className="h-5 w-5 text-accent" />
-          </div>
-          <h3 className="font-bold text-2xl tracking-tight">Market Intelligence</h3>
+    <div className="mt-8 space-y-6">
+      <div className="flex items-center justify-between px-4">
+        <div className="flex items-center gap-2">
+          <Activity className="h-4 w-4 text-primary" />
+          <h3 className="font-bold text-lg tracking-tight">Insights</h3>
         </div>
         {!insights && !loading && (
           <Button 
             onClick={fetchInsights}
-            className="bg-accent/10 hover:bg-accent/20 text-accent border border-accent/20 font-bold rounded-xl transition-all hover:scale-105"
+            variant="ghost"
+            className="text-primary font-bold hover:bg-primary/5 rounded-full h-8"
           >
-            <Sparkles className="h-4 w-4 mr-2" /> Analyze Market
+            <Sparkles className="h-3 w-3 mr-2" /> Analyze
           </Button>
         )}
       </div>
 
       {loading && (
-        <div className="glass-panel border-white/5 rounded-3xl p-12 flex flex-col items-center justify-center gap-6 animate-pulse">
-          <Loader2 className="h-10 w-10 text-primary animate-spin" />
-          <div className="space-y-2 text-center">
-            <p className="text-xl font-bold tracking-tight">Synthesizing Data</p>
-            <p className="text-sm text-muted-foreground font-medium uppercase tracking-[0.2em]">Cross-referencing global economic signals...</p>
-          </div>
+        <div className="bg-white rounded-[2rem] p-8 flex flex-col items-center justify-center gap-4 ios-shadow border border-gray-100 animate-pulse">
+          <Loader2 className="h-8 w-8 text-primary animate-spin" />
+          <p className="text-sm font-semibold text-muted-foreground">Calculating...</p>
         </div>
       )}
 
       {insights && (
-        <div className="grid grid-cols-1 md:grid-cols-2 gap-8 animate-in fade-in slide-in-from-bottom-6 duration-700">
-          <Card className="glass-panel rounded-3xl border-primary/20 bg-primary/5 hover:border-primary/40 transition-colors">
-            <CardHeader className="pb-4">
-              <div className="flex items-center gap-3">
-                <div className="p-2 rounded-lg bg-primary/20">
-                  <Info className="h-4 w-4 text-primary" />
-                </div>
-                <CardTitle className="text-xs font-black uppercase tracking-[0.2em] text-primary">Executive Summary</CardTitle>
+        <div className="space-y-4 animate-in fade-in slide-in-from-bottom-4 duration-500">
+          <Card className="rounded-[2rem] ios-shadow border-none bg-white">
+            <CardHeader className="pb-2">
+              <div className="flex items-center gap-2">
+                <Info className="h-4 w-4 text-blue-500" />
+                <CardTitle className="text-xs font-bold uppercase tracking-widest text-muted-foreground">Summary</CardTitle>
               </div>
             </CardHeader>
             <CardContent>
-              <p className="text-sm leading-relaxed text-muted-foreground/90 font-medium">
+              <p className="text-sm leading-relaxed font-medium">
                 {insights.summary}
               </p>
             </CardContent>
           </Card>
 
-          <Card className="glass-panel rounded-3xl border-accent/20 bg-accent/5 hover:border-accent/40 transition-colors">
-            <CardHeader className="pb-4">
-              <div className="flex items-center gap-3">
-                <div className="p-2 rounded-lg bg-accent/20">
-                  <TrendingUp className="h-4 w-4 text-accent" />
-                </div>
-                <CardTitle className="text-xs font-black uppercase tracking-[0.2em] text-accent">Stability Matrix</CardTitle>
+          <Card className="rounded-[2rem] ios-shadow border-none bg-white">
+            <CardHeader className="pb-2">
+              <div className="flex items-center gap-2">
+                <TrendingUp className="h-4 w-4 text-emerald-500" />
+                <CardTitle className="text-xs font-bold uppercase tracking-widest text-muted-foreground">Analysis</CardTitle>
               </div>
             </CardHeader>
             <CardContent>
-              <div className="text-sm leading-relaxed whitespace-pre-line text-foreground/80 font-medium">
+              <div className="text-sm leading-relaxed whitespace-pre-line font-medium text-slate-700">
                 {insights.exchangeRateAnalysis}
               </div>
             </CardContent>
           </Card>
           
-          <div className="col-span-full flex justify-center">
-             <Button variant="ghost" size="sm" onClick={() => setInsights(null)} className="text-[10px] font-black uppercase tracking-[0.2em] text-muted-foreground/30 hover:text-primary hover:bg-transparent">
-                Clear Analysis Buffer
+          <div className="flex justify-center">
+             <Button 
+                variant="ghost" 
+                size="sm" 
+                onClick={() => setInsights(null)} 
+                className="text-[10px] font-bold uppercase tracking-widest text-muted-foreground/50 hover:text-primary rounded-full"
+              >
+                Clear
              </Button>
           </div>
         </div>

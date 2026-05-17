@@ -4,26 +4,26 @@
 
 @layer base {
   :root {
-    --background: 230 40% 6%;
-    --foreground: 210 40% 98%;
-    --card: 230 40% 10%;
-    --card-foreground: 210 40% 98%;
-    --popover: 230 40% 10%;
-    --popover-foreground: 210 40% 98%;
-    --primary: 217 91% 60%;
-    --primary-foreground: 210 40% 98%;
-    --secondary: 230 40% 15%;
-    --secondary-foreground: 210 40% 98%;
-    --muted: 230 40% 15%;
-    --muted-foreground: 215 20% 65%;
-    --accent: 190 90% 50%;
-    --accent-foreground: 230 40% 6%;
+    --background: 0 0% 100%;
+    --foreground: 0 0% 0%;
+    --card: 0 0% 98%;
+    --card-foreground: 0 0% 0%;
+    --popover: 0 0% 100%;
+    --popover-foreground: 0 0% 0%;
+    --primary: 25 95% 53%;
+    --primary-foreground: 0 0% 100%;
+    --secondary: 0 0% 92%;
+    --secondary-foreground: 0 0% 0%;
+    --muted: 0 0% 96%;
+    --muted-foreground: 0 0% 45%;
+    --accent: 0 0% 85%;
+    --accent-foreground: 0 0% 0%;
     --destructive: 0 84% 60%;
-    --destructive-foreground: 210 40% 98%;
-    --border: 230 40% 18%;
-    --input: 230 40% 18%;
-    --ring: 217 91% 60%;
-    --radius: 1rem;
+    --destructive-foreground: 0 0% 100%;
+    --border: 0 0% 90%;
+    --input: 0 0% 90%;
+    --ring: 25 95% 53%;
+    --radius: 1.5rem;
   }
 }
 
@@ -33,35 +33,26 @@
   }
   body {
     @apply bg-background text-foreground antialiased;
-    font-family: 'Inter', sans-serif;
-    background-image: 
-      radial-gradient(circle at 0% 0%, rgba(59, 130, 246, 0.15) 0%, transparent 50%),
-      radial-gradient(circle at 100% 100%, rgba(6, 182, 212, 0.1) 0%, transparent 50%);
-    background-attachment: fixed;
-  }
-  h1, h2, h3, h4, h5, h6 {
-    font-family: 'Space Grotesk', sans-serif;
-    @apply tracking-tight;
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
   }
 }
 
-.glass-panel {
-  @apply bg-card/40 backdrop-blur-xl border border-white/10 shadow-[0_8px_32px_0_rgba(0,0,0,0.37)];
+.ios-shadow {
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.05), 0 1px 2px rgba(0, 0, 0, 0.1);
 }
 
-.currency-input-wrapper {
-  @apply relative transition-all duration-300 focus-within:ring-2 focus-within:ring-primary/50 focus-within:scale-[1.02];
+.ios-keypad-btn {
+  @apply aspect-square rounded-full flex items-center justify-center text-2xl font-medium transition-all active:scale-90 active:opacity-70;
 }
 
-.glow-primary {
-  @apply shadow-[0_0_20px_rgba(59,130,246,0.3)];
+.ios-display {
+  @apply flex flex-col items-end justify-end px-6 py-8 text-right font-light tracking-tight overflow-hidden;
 }
 
-.glow-accent {
-  @apply shadow-[0_0_20px_rgba(6,182,212,0.3)];
+/* Custom scrollbar for iOS feel */
+::-webkit-scrollbar {
+  width: 5px;
 }
-
-.currency-value {
-  font-family: 'Space Grotesk', sans-serif;
-  letter-spacing: -0.03em;
+::-webkit-scrollbar-thumb {
+  @apply bg-muted rounded-full;
 }
