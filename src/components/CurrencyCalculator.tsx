@@ -1,4 +1,3 @@
-
 "use client";
 
 import React, { useState, useEffect, useCallback } from "react";
@@ -9,9 +8,8 @@ import { Button } from "@/components/ui/button";
 import { MarketInsights } from "./MarketInsights";
 
 export function CurrencyCalculator() {
-  // Default to USD (index 0) and INR (index 8)
-  const [from, setFrom] = useState<CurrencyInfo>(CURRENCIES[0]);
-  const [to, setTo] = useState<CurrencyInfo>(CURRENCIES[8]);
+  const [from, setFrom] = useState<CurrencyInfo>(CURRENCIES[0]); // USD
+  const [to, setTo] = useState<CurrencyInfo>(CURRENCIES[8]); // INR
   const [displayValue, setDisplayValue] = useState<string>("1");
   const [result, setResult] = useState<number>(0);
   const [lastUpdated, setLastUpdated] = useState<string>("");
@@ -43,7 +41,7 @@ export function CurrencyCalculator() {
       return;
     }
     
-    if (displayValue.length > 10) return;
+    if (displayValue.length > 9) return;
 
     setDisplayValue(prev => prev === "0" ? key : prev + key);
   }, [displayValue]);
@@ -55,9 +53,9 @@ export function CurrencyCalculator() {
   };
 
   return (
-    <div className="w-full max-w-md mx-auto space-y-10">
-      <div className="bg-black/60 rounded-[4rem] overflow-hidden ios-shadow animate-slide-up border-2 border-white/5 backdrop-blur-3xl">
-        <div className="ios-display min-h-[280px] bg-gradient-to-b from-white/5 to-transparent">
+    <div className="w-full space-y-6">
+      <div className="bg-black rounded-none sm:rounded-[3.5rem] overflow-hidden sm:ios-shadow animate-slide-up border-y sm:border-2 border-white/5 backdrop-blur-3xl">
+        <div className="ios-display min-h-[220px] bg-gradient-to-b from-white/[0.03] to-transparent">
           <div className="w-full flex justify-between items-center mb-auto pt-2">
              <div className="flex items-center gap-3">
                 <div className="status-pulse">
@@ -65,9 +63,9 @@ export function CurrencyCalculator() {
                   <span className="status-pulse-dot"></span>
                 </div>
                 <div className="flex flex-col items-start">
-                  <span className="text-[10px] font-black text-primary uppercase tracking-[0.25em]">Live Markets</span>
-                  <span className="text-[11px] font-medium text-slate-500 tabular-nums">
-                    Updated {lastUpdated || "--:--"}
+                  <span className="text-[9px] font-black text-primary uppercase tracking-[0.25em]">Network: Live</span>
+                  <span className="text-[10px] font-medium text-slate-600 tabular-nums uppercase">
+                    Sync {lastUpdated || "--:--"}
                   </span>
                 </div>
              </div>
@@ -75,80 +73,82 @@ export function CurrencyCalculator() {
                 variant="ghost" 
                 size="icon" 
                 onClick={() => setDisplayValue("0")} 
-                className="bubble-btn h-10 w-10 text-white/20 hover:text-primary active:rotate-180 duration-500"
+                className="bubble-btn h-9 w-9 text-white/10 hover:text-primary border-white/5"
               >
-                <RotateCcw className="h-4 w-4" />
+                <RotateCcw className="h-3.5 w-3.5" />
              </Button>
           </div>
           
-          <div className="space-y-4 mt-8 pb-4">
+          <div className="space-y-2 mt-6 pb-2">
             <div className="flex items-baseline justify-end gap-2">
-              <span className="text-xl font-medium text-slate-700">{from.symbol}</span>
-              <div className="text-7xl md:text-8xl font-extralight tracking-tighter tabular-nums text-primary overflow-hidden text-ellipsis drop-shadow-[0_0_20px_rgba(0,163,255,0.25)]">
+              <span className="text-lg font-bold text-slate-800">{from.symbol}</span>
+              <div className="text-6xl sm:text-7xl font-light tracking-tighter tabular-nums text-primary overflow-hidden text-ellipsis drop-shadow-[0_0_15px_rgba(0,163,255,0.2)]">
                 {displayValue}
               </div>
             </div>
-            <div className="text-2xl md:text-3xl font-light text-slate-500 tracking-tight tabular-nums border-t border-white/5 pt-4">
+            <div className="text-xl sm:text-2xl font-light text-slate-500 tracking-tight tabular-nums border-t border-white/[0.02] pt-3">
               {formatCurrency(result, to)}
             </div>
           </div>
         </div>
 
-        <div className="px-8 pb-12 pt-8 space-y-10 bg-white/[0.01]">
-          <div className="grid grid-cols-[1fr,auto,1fr] items-center gap-6">
-            <CurrencyPicker value={from} onChange={setFrom} compact label="Selling" />
+        <div className="px-6 pb-10 pt-6 space-y-8 bg-white/[0.01]">
+          <div className="flex items-center gap-3">
+            <CurrencyPicker value={from} onChange={setFrom} compact label="Sell" />
             <Button
               variant="secondary"
               size="icon"
-              className="bubble-btn h-12 w-12 hover:bg-primary hover:text-white transition-all duration-500"
+              className="bubble-btn h-12 w-12 hover:bg-primary hover:text-white border-white/5 shrink-0"
               onClick={swap}
             >
-              <ArrowLeftRight className="h-5 w-5 text-slate-400 group-hover:text-white" />
+              <ArrowLeftRight className="h-4 w-4 text-slate-500" />
             </Button>
-            <CurrencyPicker value={to} onChange={setTo} compact label="Buying" />
+            <CurrencyPicker value={to} onChange={setTo} compact label="Buy" />
           </div>
 
-          <div className="grid grid-cols-4 gap-x-5 gap-y-6">
+          <div className="grid grid-cols-4 gap-3">
             {[7, 8, 9, 4, 5, 6, 1, 2, 3].map((num) => (
               <button
                 key={num}
                 onClick={() => handleKeyPress(num.toString())}
-                className="ios-keypad-btn"
+                className="ios-keypad-btn text-2xl h-14 w-full"
               >
                 {num}
               </button>
             ))}
             <button
               onClick={() => handleKeyPress("0")}
-              className="ios-keypad-btn col-span-2 rounded-[3rem] aspect-auto px-10 justify-start"
+              className="ios-keypad-btn col-span-2 text-2xl h-14 w-full rounded-[2rem] px-8 justify-start"
             >
               0
             </button>
             <button
               onClick={() => handleKeyPress(".")}
-              className="ios-keypad-btn"
+              className="ios-keypad-btn text-2xl h-14 w-full"
             >
               .
             </button>
             
-            <div className="col-start-4 row-start-1 row-span-4 flex flex-col gap-6">
+            <div className="col-start-4 row-start-1 row-span-4 flex flex-col gap-3">
                <button
                   onClick={() => handleKeyPress("backspace")}
-                  className="ios-keypad-btn border-white/10"
+                  className="ios-keypad-btn h-14 w-full border-white/10"
                 >
-                  <Delete className="h-7 w-7 text-slate-400" />
+                  <Delete className="h-5 w-5 text-slate-500" />
                 </button>
                 <button
-                  className="ios-keypad-btn bg-primary/20 text-primary flex-[2] rounded-[3.5rem] border-primary/30 bubble-glow"
+                  className="ios-keypad-btn bg-primary/10 text-primary flex-1 rounded-[2rem] border-primary/20 bubble-glow active:bg-primary active:text-white"
                 >
-                  <Zap className="h-8 w-8 fill-current opacity-80" />
+                  <Zap className="h-6 w-6 fill-current opacity-80" />
                 </button>
             </div>
           </div>
         </div>
       </div>
 
-      <MarketInsights currencies={[from, to]} />
+      <div className="px-6">
+        <MarketInsights currencies={[from, to]} />
+      </div>
     </div>
   );
 }
