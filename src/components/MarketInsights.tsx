@@ -3,7 +3,7 @@
 import React from "react";
 import { aiMarketInsightsTool, AIMarketInsightsToolOutput } from "@/ai/flows/ai-market-insights-tool";
 import { Button } from "@/components/ui/button";
-import { Sparkles, Loader2, TrendingUp, Info, Activity, ShieldCheck, Globe } from "lucide-react";
+import { Sparkles, Loader2, Activity, ShieldCheck, Globe } from "lucide-react";
 import { CurrencyInfo } from "@/lib/currency-data";
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
 
@@ -34,7 +34,7 @@ export function MarketInsights({ currencies }: MarketInsightsProps) {
     <div className="space-y-8 pb-12 animate-slide-up" style={{ animationDelay: '0.2s' }}>
       <div className="flex items-center justify-between px-6">
         <div className="flex items-center gap-3">
-          <div className="p-2 rounded-2xl bg-primary/10">
+          <div className="bubble-icon p-2">
             <Activity className="h-5 w-5 text-primary" />
           </div>
           <h3 className="font-black text-xl tracking-tight text-white uppercase">Pro Insights</h3>
@@ -43,7 +43,7 @@ export function MarketInsights({ currencies }: MarketInsightsProps) {
           <Button 
             onClick={fetchInsights}
             variant="outline"
-            className="border-primary/20 bg-primary/5 text-primary font-black hover:bg-primary/20 rounded-full h-12 px-8 transition-all group"
+            className="border-primary/20 bg-primary/5 text-primary font-black hover:bg-primary/20 rounded-full h-12 px-8 transition-all group bubble-glow"
           >
             <Sparkles className="h-4 w-4 mr-2 group-hover:animate-spin" /> Analyze Markets
           </Button>
@@ -69,7 +69,9 @@ export function MarketInsights({ currencies }: MarketInsightsProps) {
             <CardHeader className="pb-4 pt-8 px-8">
               <div className="flex items-center justify-between">
                 <div className="flex items-center gap-3">
-                  <Globe className="h-5 w-5 text-blue-400" />
+                  <div className="bubble-icon p-1.5 bg-blue-500/10 border-blue-500/20">
+                    <Globe className="h-5 w-5 text-blue-400" />
+                  </div>
                   <CardTitle className="text-[10px] font-black uppercase tracking-[0.3em] text-muted-foreground">Market Snapshot</CardTitle>
                 </div>
                 <div className="px-3 py-1 rounded-full bg-blue-500/10 text-[9px] font-black text-blue-400 uppercase tracking-widest border border-blue-500/20">
@@ -88,7 +90,9 @@ export function MarketInsights({ currencies }: MarketInsightsProps) {
             <CardHeader className="pb-4 pt-8 px-8">
               <div className="flex items-center justify-between">
                 <div className="flex items-center gap-3">
-                  <ShieldCheck className="h-5 w-5 text-emerald-400" />
+                  <div className="bubble-icon p-1.5 bg-emerald-500/10 border-emerald-500/20">
+                    <ShieldCheck className="h-5 w-5 text-emerald-400" />
+                  </div>
                   <CardTitle className="text-[10px] font-black uppercase tracking-[0.3em] text-muted-foreground">Stability Forecast</CardTitle>
                 </div>
                 <div className="px-3 py-1 rounded-full bg-emerald-500/10 text-[9px] font-black text-emerald-400 uppercase tracking-widest border border-emerald-500/20">

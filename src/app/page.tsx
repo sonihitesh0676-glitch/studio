@@ -24,7 +24,9 @@ export default function Home() {
       <header className="w-full max-w-md mb-12 flex items-center justify-between px-4 animate-in fade-in slide-in-from-top-4 duration-1000">
         <div className="text-left space-y-1">
           <div className="flex items-center gap-2">
-            <Globe2 className="h-4 w-4 text-primary" />
+            <div className="bubble-icon p-1.5">
+              <Globe2 className="h-4 w-4 text-primary" />
+            </div>
             <h1 className="text-3xl font-black tracking-tighter text-white">
               GLOBO<span className="text-primary">RATE</span>
             </h1>
@@ -39,14 +41,14 @@ export default function Home() {
 
         <Dialog>
           <DialogTrigger asChild>
-            <Button variant="ghost" size="icon" className="rounded-2xl bg-white/5 text-muted-foreground hover:text-primary hover:bg-white/10 transition-all">
+            <Button variant="ghost" size="icon" className="rounded-full bg-white/5 text-muted-foreground hover:text-primary hover:bg-white/10 transition-all bubble-glow h-12 w-12">
               <Smartphone className="h-5 w-5" />
             </Button>
           </DialogTrigger>
           <DialogContent className="bg-card/95 backdrop-blur-2xl border-white/5 rounded-[3.5rem] max-w-[90vw] sm:max-w-md ios-shadow">
             <DialogHeader className="pt-4">
               <DialogTitle className="text-2xl font-black text-white flex items-center gap-3">
-                <div className="p-2 rounded-2xl bg-primary/10">
+                <div className="bubble-icon p-3">
                   <Download className="h-6 w-6 text-primary" />
                 </div>
                 Mobile Access
@@ -104,7 +106,7 @@ export default function Home() {
         <div className="mt-8 px-4 animate-in fade-in duration-1000 slide-in-from-bottom-4" style={{ animationDelay: '0.5s' }}>
           <Dialog>
             <DialogTrigger asChild>
-              <Button variant="outline" className="w-full rounded-[2rem] border-white/10 bg-white/5 text-[10px] font-black uppercase tracking-[0.2em] py-8 hover:bg-white/10 hover:text-primary transition-all gap-4">
+              <Button variant="outline" className="w-full rounded-full border-white/10 bg-white/5 text-[10px] font-black uppercase tracking-[0.2em] py-8 hover:bg-white/10 hover:text-primary transition-all gap-4 bubble-glow">
                 <Smartphone className="h-5 w-5" />
                 Get GloboRate Pro on your Phone
               </Button>
@@ -112,7 +114,7 @@ export default function Home() {
             <DialogContent className="bg-card/95 backdrop-blur-2xl border-white/5 rounded-[3.5rem] max-w-[90vw] sm:max-w-md ios-shadow">
                <DialogHeader className="pt-4">
                 <DialogTitle className="text-2xl font-black text-white flex items-center gap-3">
-                  <div className="p-2 rounded-2xl bg-primary/10">
+                  <div className="bubble-icon p-3">
                     <Download className="h-6 w-6 text-primary" />
                   </div>
                   Installation Guide
