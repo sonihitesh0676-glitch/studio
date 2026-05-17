@@ -1,10 +1,28 @@
 # GloboRate Pro - Deployment Guide
 
-This app is now prepared with PWA metadata and is ready for professional use.
+This app is a high-performance Progressive Web App (PWA). You can install it directly on your mobile device or publish it to app stores.
 
-## How to publish to the Google Play Store
+## 📱 How to install on your mobile (PWA)
 
-To get this app into the Play Store, follow these steps:
+No App Store download is required to use GloboRate Pro on your phone:
+
+### iOS (Safari)
+1. Open this website in **Safari**.
+2. Tap the **Share** button (square with arrow up).
+3. Scroll down and select **"Add to Home Screen"**.
+4. Tap **Add**. The app icon will appear on your home screen.
+
+### Android (Chrome)
+1. Open this website in **Chrome**.
+2. Tap the **three dots menu** (⋮) in the top right.
+3. Tap **"Install app"** or **"Add to Home Screen"**.
+4. Confirm the installation.
+
+---
+
+## 🚀 How to publish to the Google Play Store
+
+If you want a dedicated listing in the Play Store, follow these steps:
 
 1. **Build the Web App**: Run `npm run build` to generate the production-ready files.
 2. **Use Capacitor**:
