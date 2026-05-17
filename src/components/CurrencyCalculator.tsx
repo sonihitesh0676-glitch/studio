@@ -62,10 +62,10 @@ export function CurrencyCalculator() {
           </div>
           
           <div className="space-y-1">
-            <div className="text-5xl md:text-6xl font-extralight tracking-tighter tabular-nums overflow-hidden text-ellipsis">
+            <div className="text-5xl md:text-6xl font-extralight tracking-tighter tabular-nums overflow-hidden text-ellipsis text-primary">
               {displayValue}
             </div>
-            <div className="text-xl md:text-2xl font-normal text-primary tracking-tight tabular-nums">
+            <div className="text-xl md:text-2xl font-normal text-primary/60 tracking-tight tabular-nums">
               {formatCurrency(result, to)}
             </div>
           </div>
