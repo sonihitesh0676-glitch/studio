@@ -2,7 +2,7 @@
 
 import { useState, useEffect } from "react";
 import { CurrencyCalculator } from "@/components/CurrencyCalculator";
-import { Smartphone, Globe2, Shield } from "lucide-react";
+import { Smartphone, Globe2, Shield, Download } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import {
   Dialog,
@@ -47,51 +47,50 @@ export default function Home() {
             <DialogHeader className="pt-4">
               <DialogTitle className="text-2xl font-black text-white flex items-center gap-3">
                 <div className="p-2 rounded-2xl bg-primary/10">
-                  <Smartphone className="h-6 w-6 text-primary" />
+                  <Download className="h-6 w-6 text-primary" />
                 </div>
-                Add to Device
+                Mobile Access
               </DialogTitle>
             </DialogHeader>
             <div className="space-y-8 py-6">
               <div className="space-y-4">
                 <div className="flex items-center gap-2">
                   <div className="h-1.5 w-1.5 rounded-full bg-primary" />
-                  <h4 className="text-[10px] font-black text-primary uppercase tracking-[0.3em]">Apple Ecosystem</h4>
+                  <h4 className="text-[10px] font-black text-primary uppercase tracking-[0.3em]">Quick Install (PWA)</h4>
                 </div>
-                <ol className="text-sm text-white/60 space-y-3 pl-2">
-                  <li className="flex items-center gap-3">
-                    <span className="h-6 w-6 rounded-full bg-white/5 flex items-center justify-center text-[10px] font-bold">1</span>
-                    Open in <span className="text-white font-bold">Safari Browser</span>
-                  </li>
-                  <li className="flex items-center gap-3">
-                    <span className="h-6 w-6 rounded-full bg-white/5 flex items-center justify-center text-[10px] font-bold">2</span>
-                    Tap <span className="text-white font-bold">Share</span> at the bottom
-                  </li>
-                  <li className="flex items-center gap-3">
-                    <span className="h-6 w-6 rounded-full bg-white/5 flex items-center justify-center text-[10px] font-bold">3</span>
-                    Select <span className="text-white font-bold">Add to Home Screen</span>
-                  </li>
-                </ol>
+                <div className="space-y-6">
+                  <div className="space-y-3">
+                    <p className="text-[10px] font-bold text-white/40 uppercase tracking-widest pl-2">iOS / Safari</p>
+                    <ol className="text-sm text-white/60 space-y-2 pl-2 border-l border-white/5">
+                      <li className="flex items-center gap-3">
+                        <span className="h-5 w-5 rounded-full bg-white/5 flex items-center justify-center text-[10px] font-bold">1</span>
+                        Tap the <span className="text-white font-bold">Share</span> button
+                      </li>
+                      <li className="flex items-center gap-3">
+                        <span className="h-5 w-5 rounded-full bg-white/5 flex items-center justify-center text-[10px] font-bold">2</span>
+                        Select <span className="text-white font-bold">Add to Home Screen</span>
+                      </li>
+                    </ol>
+                  </div>
+                  <div className="space-y-3">
+                    <p className="text-[10px] font-bold text-white/40 uppercase tracking-widest pl-2">Android / Chrome</p>
+                    <ol className="text-sm text-white/60 space-y-2 pl-2 border-l border-white/5">
+                      <li className="flex items-center gap-3">
+                        <span className="h-5 w-5 rounded-full bg-white/5 flex items-center justify-center text-[10px] font-bold">1</span>
+                        Tap the <span className="text-white font-bold">Menu Icon</span> (⋮)
+                      </li>
+                      <li className="flex items-center gap-3">
+                        <span className="h-5 w-5 rounded-full bg-white/5 flex items-center justify-center text-[10px] font-bold">2</span>
+                        Select <span className="text-white font-bold">Install App</span>
+                      </li>
+                    </ol>
+                  </div>
+                </div>
               </div>
-              <div className="space-y-4 border-t border-white/5 pt-8">
-                <div className="flex items-center gap-2">
-                  <div className="h-1.5 w-1.5 rounded-full bg-primary" />
-                  <h4 className="text-[10px] font-black text-primary uppercase tracking-[0.3em]">Android Platform</h4>
-                </div>
-                <ol className="text-sm text-white/60 space-y-3 pl-2">
-                  <li className="flex items-center gap-3">
-                    <span className="h-6 w-6 rounded-full bg-white/5 flex items-center justify-center text-[10px] font-bold">1</span>
-                    Open in <span className="text-white font-bold">Chrome Browser</span>
-                  </li>
-                  <li className="flex items-center gap-3">
-                    <span className="h-6 w-6 rounded-full bg-white/5 flex items-center justify-center text-[10px] font-bold">2</span>
-                    Tap the <span className="text-white font-bold">Menu Icon</span> (⋮)
-                  </li>
-                  <li className="flex items-center gap-3">
-                    <span className="h-6 w-6 rounded-full bg-white/5 flex items-center justify-center text-[10px] font-bold">3</span>
-                    Select <span className="text-white font-bold">Install App</span>
-                  </li>
-                </ol>
+              <div className="pt-6 border-t border-white/5">
+                <p className="text-[10px] text-center text-muted-foreground/60 leading-relaxed">
+                  Installing as a PWA gives you an app-like experience without needing the App Store.
+                </p>
               </div>
             </div>
           </DialogContent>
@@ -101,6 +100,41 @@ export default function Home() {
       <div className="w-full max-w-md relative">
         <div className="absolute -top-24 left-1/2 -translate-x-1/2 w-72 h-72 bg-primary/10 blur-[100px] rounded-full -z-10" />
         <CurrencyCalculator />
+        
+        <div className="mt-8 px-4 animate-in fade-in duration-1000 slide-in-from-bottom-4" style={{ animationDelay: '0.5s' }}>
+          <Dialog>
+            <DialogTrigger asChild>
+              <Button variant="outline" className="w-full rounded-[2rem] border-white/10 bg-white/5 text-[10px] font-black uppercase tracking-[0.2em] py-8 hover:bg-white/10 hover:text-primary transition-all gap-4">
+                <Smartphone className="h-5 w-5" />
+                Get GloboRate Pro on your Phone
+              </Button>
+            </DialogTrigger>
+            <DialogContent className="bg-card/95 backdrop-blur-2xl border-white/5 rounded-[3.5rem] max-w-[90vw] sm:max-w-md ios-shadow">
+               <DialogHeader className="pt-4">
+                <DialogTitle className="text-2xl font-black text-white flex items-center gap-3">
+                  <div className="p-2 rounded-2xl bg-primary/10">
+                    <Download className="h-6 w-6 text-primary" />
+                  </div>
+                  Installation Guide
+                </DialogTitle>
+              </DialogHeader>
+              <div className="space-y-8 py-6">
+                <div className="space-y-4">
+                  <h4 className="text-[10px] font-black text-primary uppercase tracking-[0.3em]">Immediate Access</h4>
+                  <p className="text-sm text-white/60 leading-relaxed">
+                    Open this URL in your mobile browser and use the <span className="text-white font-bold">"Add to Home Screen"</span> feature. This will install GloboRate Pro directly on your device.
+                  </p>
+                </div>
+                <div className="space-y-4 pt-6 border-t border-white/5">
+                  <h4 className="text-[10px] font-black text-white/40 uppercase tracking-[0.3em]">App Store / Play Store</h4>
+                  <p className="text-sm text-white/60 leading-relaxed">
+                    This app is pre-configured with <span className="text-white font-bold">Capacitor</span>. To publish a native version, follow the build instructions in the project documentation.
+                  </p>
+                </div>
+              </div>
+            </DialogContent>
+          </Dialog>
+        </div>
       </div>
       
       <footer className="mt-16 w-full max-w-md px-6 animate-in fade-in duration-1000" style={{ animationDelay: '0.4s' }}>
