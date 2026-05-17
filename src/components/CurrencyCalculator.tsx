@@ -3,17 +3,16 @@
 import React, { useState, useEffect } from "react";
 import { CURRENCIES, convert, formatCurrency, CurrencyInfo } from "@/lib/currency-data";
 import { CurrencyPicker } from "./CurrencyPicker";
-import { ArrowLeftRight, History, Zap } from "lucide-react";
+import { ArrowLeftRight, History, Zap, TrendingUp, ShieldCheck } from "lucide-react";
 import { Button } from "@/components/ui/button";
-import { Input } from "@/components/ui/input";
 import { MarketInsights } from "./MarketInsights";
+import { cn } from "@/lib/utils";
 
 export function CurrencyCalculator() {
   const [from, setFrom] = useState<CurrencyInfo>(CURRENCIES[0]); // USD
   const [to, setTo] = useState<CurrencyInfo>(CURRENCIES[1]); // EUR
   const [amount, setAmount] = useState<number>(1000);
   const [result, setResult] = useState<number>(0);
-  const [history, setHistory] = useState<{from: string, to: string, rate: number}[]>([]);
 
   useEffect(() => {
     const converted = convert(amount, from.code, to.code);
@@ -29,92 +28,93 @@ export function CurrencyCalculator() {
   const currentRate = convert(1, from.code, to.code);
 
   return (
-    <div className="w-full max-w-4xl mx-auto py-12 px-6">
-      <div className="text-center mb-12 space-y-4">
-        <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-primary/10 border border-primary/20 text-primary text-xs font-bold uppercase tracking-widest mb-2">
-          <Zap className="h-3 w-3" /> Real-time Global Engine
-        </div>
-        <h1 className="text-5xl md:text-6xl font-headline font-bold tracking-tight text-foreground">
-          Globo<span className="text-primary">Rate</span>
-        </h1>
-        <p className="text-muted-foreground max-w-md mx-auto font-body text-lg">
-          Enterprise-grade conversion and deep market analysis in one sleek workspace.
-        </p>
-      </div>
-
-      <div className="relative bg-card/40 backdrop-blur-2xl border border-white/5 rounded-3xl p-8 md:p-12 shadow-2xl">
-        <div className="grid grid-cols-1 md:grid-cols-[1fr,auto,1fr] gap-8 items-end">
-          <div className="space-y-4">
-            <CurrencyPicker 
-              label="Origin Currency" 
-              value={from} 
-              onChange={setFrom} 
-            />
-            <div className="relative group">
-              <span className="absolute left-4 top-1/2 -translate-y-1/2 text-2xl font-headline font-light text-muted-foreground/30 pointer-events-none group-focus-within:text-primary transition-colors">
-                {from.symbol}
-              </span>
-              <input
-                type="number"
-                className="w-full bg-secondary/30 border-none h-16 rounded-xl pl-12 pr-6 text-2xl font-headline font-bold focus:ring-2 focus:ring-primary/50 outline-none transition-all placeholder:text-muted-foreground/20"
-                value={amount}
-                onChange={(e) => setAmount(Number(e.target.value))}
-                placeholder="0.00"
+    <div className="w-full max-w-4xl animate-in fade-in slide-in-from-bottom-8 duration-700">
+      <div className="glass-panel rounded-[2.5rem] overflow-hidden">
+        <div className="p-8 md:p-14">
+          <div className="grid grid-cols-1 lg:grid-cols-[1fr,auto,1fr] gap-8 items-center">
+            
+            {/* From Section */}
+            <div className="space-y-6">
+              <CurrencyPicker 
+                label="Base Currency" 
+                value={from} 
+                onChange={setFrom} 
               />
+              <div className="currency-input-wrapper group">
+                <span className="absolute left-6 top-1/2 -translate-y-1/2 text-3xl font-light text-muted-foreground/20 group-focus-within:text-primary transition-colors">
+                  {from.symbol}
+                </span>
+                <input
+                  type="number"
+                  className="w-full bg-secondary/20 border border-white/5 h-20 rounded-2xl pl-16 pr-8 text-3xl font-bold outline-none placeholder:text-muted-foreground/10 tabular-nums transition-all"
+                  value={amount}
+                  onChange={(e) => setAmount(Number(e.target.value))}
+                  placeholder="0.00"
+                />
+              </div>
             </div>
-          </div>
 
-          <div className="flex justify-center pb-2">
-            <Button
-              variant="outline"
-              size="icon"
-              className="rounded-full w-12 h-12 bg-secondary hover:bg-primary hover:text-primary-foreground border-border/50 hover:border-primary transition-all duration-300 rotate-0 hover:rotate-180"
-              onClick={swap}
-            >
-              <ArrowLeftRight className="h-5 w-5" />
-            </Button>
-          </div>
+            {/* Swap Button */}
+            <div className="flex justify-center -my-4 lg:my-0">
+              <Button
+                variant="outline"
+                size="icon"
+                className="rounded-full w-14 h-14 bg-secondary/80 hover:bg-primary hover:text-primary-foreground border-white/10 hover:border-primary transition-all duration-500 shadow-xl group"
+                onClick={swap}
+              >
+                <ArrowLeftRight className="h-6 w-6 group-hover:rotate-180 transition-transform duration-500" />
+              </Button>
+            </div>
 
-          <div className="space-y-4">
-            <CurrencyPicker 
-              label="Target Currency" 
-              value={to} 
-              onChange={setTo} 
-            />
-            <div className="h-16 flex items-center bg-primary/5 border border-primary/10 rounded-xl px-6">
-              <div className="flex flex-col">
-                <span className="text-3xl font-headline font-bold text-primary currency-value tabular-nums">
-                  {formatCurrency(result, to)}
-                </span>
-                <span className="text-[10px] uppercase tracking-tighter text-muted-foreground font-bold">
-                  Localized Result
-                </span>
+            {/* To Section */}
+            <div className="space-y-6">
+              <CurrencyPicker 
+                label="Quote Currency" 
+                value={to} 
+                onChange={setTo} 
+              />
+              <div className="h-20 flex flex-col justify-center bg-primary/10 border border-primary/20 rounded-2xl px-8 relative overflow-hidden group">
+                <div className="absolute top-0 right-0 p-2">
+                  <TrendingUp className="h-4 w-4 text-primary opacity-20 group-hover:opacity-100 transition-opacity" />
+                </div>
+                <div className="flex flex-col">
+                  <span className="text-3xl md:text-4xl font-bold text-primary currency-value tabular-nums">
+                    {formatCurrency(result, to)}
+                  </span>
+                  <span className="text-[9px] uppercase tracking-[0.2em] text-primary/60 font-black">
+                    Market Execution
+                  </span>
+                </div>
               </div>
             </div>
           </div>
-        </div>
 
-        <div className="mt-8 pt-8 border-t border-border/40 flex flex-col md:flex-row items-center justify-between gap-4">
-          <div className="flex items-center gap-6">
-            <div className="flex flex-col">
-              <span className="text-xs text-muted-foreground uppercase tracking-widest font-bold">Current Rate</span>
-              <span className="font-headline font-medium text-lg">
-                1 {from.code} = {currentRate.toFixed(4)} {to.code}
-              </span>
+          {/* Quick Metrics */}
+          <div className="mt-12 pt-8 border-t border-white/5 flex flex-col md:flex-row items-center justify-between gap-8">
+            <div className="flex flex-wrap items-center justify-center md:justify-start gap-8">
+              <div className="flex flex-col">
+                <span className="text-[10px] text-muted-foreground uppercase tracking-[0.2em] font-black mb-1">Exchange Rate</span>
+                <span className="font-bold text-xl tabular-nums">
+                  1 {from.code} = <span className="text-accent">{currentRate.toFixed(4)}</span> {to.code}
+                </span>
+              </div>
+              <div className="hidden md:block h-10 w-px bg-white/5" />
+              <div className="flex flex-col">
+                <span className="text-[10px] text-muted-foreground uppercase tracking-[0.2em] font-black mb-1">Inverse Value</span>
+                <span className="font-bold text-xl tabular-nums">
+                  1 {to.code} = <span className="text-primary">{(1 / currentRate).toFixed(4)}</span> {from.code}
+                </span>
+              </div>
             </div>
-            <div className="h-8 w-px bg-border/40 hidden md:block" />
-            <div className="flex flex-col">
-              <span className="text-xs text-muted-foreground uppercase tracking-widest font-bold">Inverse Rate</span>
-              <span className="font-headline font-medium text-lg">
-                1 {to.code} = {(1 / currentRate).toFixed(4)} {from.code}
-              </span>
+            
+            <div className="flex items-center gap-4">
+              <div className="flex items-center gap-2 text-[10px] uppercase tracking-[0.2em] font-black text-muted-foreground/40 bg-white/5 px-4 py-2 rounded-full border border-white/5">
+                <ShieldCheck className="h-3 w-3 text-emerald-500" /> Secure SSL
+              </div>
+              <Button variant="ghost" size="sm" className="text-muted-foreground hover:text-white group">
+                <History className="h-4 w-4 mr-2 group-hover:rotate-[-45deg] transition-transform" /> History
+              </Button>
             </div>
-          </div>
-          
-          <div className="flex items-center gap-3">
-             <Button variant="ghost" size="sm" className="text-muted-foreground hover:text-foreground">
-               <History className="h-4 w-4 mr-2" /> History
-             </Button>
           </div>
         </div>
       </div>

@@ -3,10 +3,9 @@
 import React from "react";
 import { aiMarketInsightsTool, AIMarketInsightsToolOutput } from "@/ai/flows/ai-market-insights-tool";
 import { Button } from "@/components/ui/button";
-import { Sparkles, Loader2, TrendingUp, Info } from "lucide-react";
+import { Sparkles, Loader2, TrendingUp, Info, Activity } from "lucide-react";
 import { CurrencyInfo } from "@/lib/currency-data";
-import { Card, CardContent, CardHeader, CardTitle, CardDescription } from "@/components/ui/card";
-import { ScrollArea } from "@/components/ui/scroll-area";
+import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
 
 interface MarketInsightsProps {
   currencies: CurrencyInfo[];
@@ -21,7 +20,7 @@ export function MarketInsights({ currencies }: MarketInsightsProps) {
     try {
       const result = await aiMarketInsightsTool({
         currencies: currencies.map(c => c.code),
-        economicNews: "Central banks globally are adjusting interest rates in response to inflation trends. Trade dynamics in Asia and Europe remain complex due to geopolitical factors. Technological shifts in payment systems are subtly impacting long-term currency demand."
+        economicNews: "Markets are reacting to potential monetary policy shifts. Inflation data remains the key driver for core pairs, while emerging markets show localized volatility. Supply chain stabilizations are improving trade balances for exporting nations."
       });
       setInsights(result);
     } catch (error) {
@@ -32,66 +31,71 @@ export function MarketInsights({ currencies }: MarketInsightsProps) {
   };
 
   return (
-    <div className="mt-12 space-y-6 max-w-2xl mx-auto">
+    <div className="mt-16 space-y-8">
       <div className="flex items-center justify-between">
-        <div className="flex items-center gap-2">
-          <Sparkles className="h-5 w-5 text-accent" />
-          <h3 className="font-headline font-semibold text-lg">AI Market Analysis</h3>
+        <div className="flex items-center gap-3">
+          <div className="p-2 rounded-lg bg-accent/10 border border-accent/20">
+            <Activity className="h-5 w-5 text-accent" />
+          </div>
+          <h3 className="font-bold text-2xl tracking-tight">Market Intelligence</h3>
         </div>
         {!insights && !loading && (
           <Button 
-            variant="ghost" 
-            size="sm" 
             onClick={fetchInsights}
-            className="text-accent hover:text-accent hover:bg-accent/10 font-medium"
+            className="bg-accent/10 hover:bg-accent/20 text-accent border border-accent/20 font-bold rounded-xl transition-all hover:scale-105"
           >
-            Generate Insights
+            <Sparkles className="h-4 w-4 mr-2" /> Analyze Market
           </Button>
         )}
       </div>
 
       {loading && (
-        <Card className="border-border/30 bg-card/30 backdrop-blur-sm animate-pulse">
-          <CardContent className="p-8 flex flex-col items-center justify-center gap-4">
-            <Loader2 className="h-8 w-8 text-primary animate-spin" />
-            <p className="text-sm text-muted-foreground font-headline">Consulting global market news...</p>
-          </CardContent>
-        </Card>
+        <div className="glass-panel border-white/5 rounded-3xl p-12 flex flex-col items-center justify-center gap-6 animate-pulse">
+          <Loader2 className="h-10 w-10 text-primary animate-spin" />
+          <div className="space-y-2 text-center">
+            <p className="text-xl font-bold tracking-tight">Synthesizing Data</p>
+            <p className="text-sm text-muted-foreground font-medium uppercase tracking-[0.2em]">Cross-referencing global economic signals...</p>
+          </div>
+        </div>
       )}
 
       {insights && (
-        <div className="space-y-4 animate-in fade-in slide-in-from-bottom-4 duration-500">
-          <Card className="border-primary/20 bg-primary/5">
-            <CardHeader className="pb-3">
-              <div className="flex items-center gap-2">
-                <Info className="h-4 w-4 text-primary" />
-                <CardTitle className="text-sm font-headline uppercase tracking-wider">News Summary</CardTitle>
+        <div className="grid grid-cols-1 md:grid-cols-2 gap-8 animate-in fade-in slide-in-from-bottom-6 duration-700">
+          <Card className="glass-panel rounded-3xl border-primary/20 bg-primary/5 hover:border-primary/40 transition-colors">
+            <CardHeader className="pb-4">
+              <div className="flex items-center gap-3">
+                <div className="p-2 rounded-lg bg-primary/20">
+                  <Info className="h-4 w-4 text-primary" />
+                </div>
+                <CardTitle className="text-xs font-black uppercase tracking-[0.2em] text-primary">Executive Summary</CardTitle>
               </div>
             </CardHeader>
             <CardContent>
-              <p className="text-sm leading-relaxed text-muted-foreground">
+              <p className="text-sm leading-relaxed text-muted-foreground/90 font-medium">
                 {insights.summary}
               </p>
             </CardContent>
           </Card>
 
-          <Card className="border-accent/20 bg-accent/5">
-            <CardHeader className="pb-3">
-              <div className="flex items-center gap-2">
-                <TrendingUp className="h-4 w-4 text-accent" />
-                <CardTitle className="text-sm font-headline uppercase tracking-wider">Stability Analysis</CardTitle>
+          <Card className="glass-panel rounded-3xl border-accent/20 bg-accent/5 hover:border-accent/40 transition-colors">
+            <CardHeader className="pb-4">
+              <div className="flex items-center gap-3">
+                <div className="p-2 rounded-lg bg-accent/20">
+                  <TrendingUp className="h-4 w-4 text-accent" />
+                </div>
+                <CardTitle className="text-xs font-black uppercase tracking-[0.2em] text-accent">Stability Matrix</CardTitle>
               </div>
             </CardHeader>
             <CardContent>
-              <div className="text-sm leading-relaxed whitespace-pre-line text-foreground/90">
+              <div className="text-sm leading-relaxed whitespace-pre-line text-foreground/80 font-medium">
                 {insights.exchangeRateAnalysis}
               </div>
             </CardContent>
           </Card>
           
-          <div className="flex justify-center">
-             <Button variant="link" size="sm" onClick={() => setInsights(null)} className="text-xs text-muted-foreground hover:text-primary">
-                Reset Analysis
+          <div className="col-span-full flex justify-center">
+             <Button variant="ghost" size="sm" onClick={() => setInsights(null)} className="text-[10px] font-black uppercase tracking-[0.2em] text-muted-foreground/30 hover:text-primary hover:bg-transparent">
+                Clear Analysis Buffer
              </Button>
           </div>
         </div>
