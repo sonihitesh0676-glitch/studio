@@ -42,7 +42,7 @@
 }
 
 .ios-keypad-btn {
-  @apply aspect-square rounded-full flex items-center justify-center text-4xl font-light transition-all active:scale-95 active:brightness-125 hover:bg-accent/80 select-none;
+  @apply aspect-square rounded-full flex items-center justify-center text-4xl font-light transition-all active:scale-90 active:brightness-125 hover:bg-white/10 select-none backdrop-blur-md border border-white/5;
 }
 
 .ios-display {
@@ -79,4 +79,8 @@
 
 .animate-slide-up {
   animation: slide-up 0.5s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+}
+
+.bubble-glow {
+  box-shadow: 0 0 20px rgba(0, 163, 255, 0.2);
 }

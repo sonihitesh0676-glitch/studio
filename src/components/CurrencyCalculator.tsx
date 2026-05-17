@@ -92,7 +92,7 @@ export function CurrencyCalculator() {
           </div>
         </div>
 
-        <div className="px-8 pb-12 pt-8 space-y-10 bg-card">
+        <div className="px-8 pb-12 pt-8 space-y-10 bg-card/20">
           <div className="grid grid-cols-[1fr,auto,1fr] items-center gap-6">
             <CurrencyPicker value={from} onChange={setFrom} compact label="Selling" />
             <Button
@@ -111,20 +111,20 @@ export function CurrencyCalculator() {
               <button
                 key={num}
                 onClick={() => handleKeyPress(num.toString())}
-                className="ios-keypad-btn bg-secondary/40 backdrop-blur-sm"
+                className="ios-keypad-btn bg-white/5 text-white/50"
               >
                 {num}
               </button>
             ))}
             <button
               onClick={() => handleKeyPress("0")}
-              className="ios-keypad-btn bg-secondary/40 col-span-2 rounded-[3rem] aspect-auto px-10 justify-start"
+              className="ios-keypad-btn bg-white/5 text-white/50 col-span-2 rounded-[3rem] aspect-auto px-10 justify-start"
             >
               0
             </button>
             <button
               onClick={() => handleKeyPress(".")}
-              className="ios-keypad-btn bg-secondary/40"
+              className="ios-keypad-btn bg-white/5 text-white/50"
             >
               .
             </button>
@@ -132,14 +132,14 @@ export function CurrencyCalculator() {
             <div className="col-start-4 row-start-1 row-span-4 flex flex-col gap-6">
                <button
                   onClick={() => handleKeyPress("backspace")}
-                  className="ios-keypad-btn bg-accent/60"
+                  className="ios-keypad-btn bg-white/10 text-white/70"
                 >
                   <Delete className="h-7 w-7" />
                 </button>
                 <button
-                  className="ios-keypad-btn bg-primary text-primary-foreground flex-[2] rounded-[3.5rem] shadow-[0_0_30px_rgba(0,163,255,0.3)]"
+                  className="ios-keypad-btn bg-primary text-primary-foreground flex-[2] rounded-[3.5rem] bubble-glow"
                 >
-                  <Zap className="h-8 w-8 fill-current" />
+                  <Zap className="h-8 w-8 fill-current opacity-80" />
                 </button>
             </div>
           </div>
