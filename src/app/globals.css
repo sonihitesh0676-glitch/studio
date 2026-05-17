@@ -4,26 +4,26 @@
 
 @layer base {
   :root {
-    --background: 0 0% 100%;
-    --foreground: 0 0% 0%;
-    --card: 0 0% 98%;
-    --card-foreground: 0 0% 0%;
-    --popover: 0 0% 100%;
-    --popover-foreground: 0 0% 0%;
-    --primary: 203 89% 53%;
+    --background: 240 10% 4%;
+    --foreground: 0 0% 100%;
+    --card: 240 10% 8%;
+    --card-foreground: 0 0% 100%;
+    --popover: 240 10% 4%;
+    --popover-foreground: 0 0% 100%;
+    --primary: 199 89% 48%;
     --primary-foreground: 0 0% 100%;
-    --secondary: 0 0% 92%;
-    --secondary-foreground: 0 0% 0%;
-    --muted: 0 0% 96%;
-    --muted-foreground: 0 0% 45%;
-    --accent: 0 0% 85%;
-    --accent-foreground: 0 0% 0%;
+    --secondary: 240 10% 15%;
+    --secondary-foreground: 0 0% 100%;
+    --muted: 240 10% 12%;
+    --muted-foreground: 240 5% 65%;
+    --accent: 240 10% 20%;
+    --accent-foreground: 0 0% 100%;
     --destructive: 0 84% 60%;
     --destructive-foreground: 0 0% 100%;
-    --border: 0 0% 90%;
-    --input: 0 0% 90%;
-    --ring: 203 89% 53%;
-    --radius: 1.5rem;
+    --border: 240 10% 15%;
+    --input: 240 10% 15%;
+    --ring: 199 89% 48%;
+    --radius: 2rem;
   }
 }
 
@@ -38,15 +38,15 @@
 }
 
 .ios-shadow {
-  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.05), 0 1px 2px rgba(0, 0, 0, 0.1);
+  box-shadow: 0 8px 32px rgba(0, 0, 0, 0.4);
 }
 
 .ios-keypad-btn {
-  @apply aspect-square rounded-full flex items-center justify-center text-2xl font-medium transition-all active:scale-90 active:opacity-70;
+  @apply aspect-square rounded-full flex items-center justify-center text-4xl font-light transition-all active:scale-90 active:bg-accent hover:bg-accent/80;
 }
 
 .ios-display {
-  @apply flex flex-col items-end justify-end px-6 py-8 text-right font-light tracking-tight overflow-hidden;
+  @apply flex flex-col items-end justify-end px-8 py-10 text-right font-light tracking-tight overflow-hidden;
 }
 
 /* Custom scrollbar for iOS feel */
