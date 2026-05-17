@@ -2,7 +2,7 @@
 
 import { useState, useEffect } from "react";
 import { CurrencyCalculator } from "@/components/CurrencyCalculator";
-import { Smartphone, Globe2, Shield, Download } from "lucide-react";
+import { Smartphone, Globe2, Shield, Download, QrCode } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import {
   Dialog,
@@ -116,10 +116,18 @@ export default function Home() {
                 </DialogTitle>
               </DialogHeader>
               <div className="space-y-8 py-6">
+                <div className="flex flex-col items-center gap-6 p-6 rounded-[2.5rem] bg-white/5 border border-white/10">
+                   <div className="bg-white p-4 rounded-3xl">
+                      <QrCode className="h-32 w-32 text-black" />
+                   </div>
+                   <p className="text-center text-xs text-slate-400 font-medium">
+                     Scan this code with your phone camera to open GloboRate Pro instantly.
+                   </p>
+                </div>
                 <div className="space-y-4">
-                  <h4 className="text-[10px] font-black text-primary uppercase tracking-[0.3em]">Immediate Access</h4>
+                  <h4 className="text-[10px] font-black text-primary uppercase tracking-[0.3em]">Quick Install</h4>
                   <p className="text-sm text-slate-400 leading-relaxed">
-                    Open this URL in your mobile browser and use the <span className="text-white font-bold">"Add to Home Screen"</span> feature.
+                    Once opened in your mobile browser, select <span className="text-white font-bold">"Add to Home Screen"</span> to install the professional terminal directly to your app drawer.
                   </p>
                 </div>
               </div>
