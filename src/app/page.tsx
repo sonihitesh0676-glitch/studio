@@ -20,7 +20,7 @@ export default function Home() {
   }, []);
 
   return (
-    <main className="min-h-screen bg-transparent flex flex-col items-center py-12 px-4 selection:bg-primary/30">
+    <main className="min-h-screen bg-black flex flex-col items-center py-12 px-4 selection:bg-primary/30">
       <header className="w-full max-w-md mb-12 flex items-center justify-between px-4 animate-in fade-in slide-in-from-top-4 duration-1000">
         <div className="text-left space-y-1">
           <div className="flex items-center gap-2">
@@ -45,7 +45,7 @@ export default function Home() {
               <Smartphone className="h-5 w-5" />
             </Button>
           </DialogTrigger>
-          <DialogContent className="bg-black/90 backdrop-blur-2xl border-white/10 rounded-[3.5rem] max-w-[90vw] sm:max-w-md ios-shadow">
+          <DialogContent className="bg-black/95 backdrop-blur-3xl border-white/10 rounded-[3.5rem] max-w-[90vw] sm:max-w-md ios-shadow">
             <DialogHeader className="pt-4">
               <DialogTitle className="text-2xl font-black text-white flex items-center gap-3">
                 <div className="bubble-icon p-3">
@@ -101,12 +101,12 @@ export default function Home() {
         <div className="mt-8 px-4 animate-in fade-in duration-1000 slide-in-from-bottom-4" style={{ animationDelay: '0.5s' }}>
           <Dialog>
             <DialogTrigger asChild>
-              <Button variant="outline" className="w-full rounded-full border-white/10 bg-white/5 text-[10px] font-black uppercase tracking-[0.2em] py-8 hover:bg-white/10 hover:text-primary transition-all gap-4 ios-shadow">
+              <Button variant="outline" className="w-full rounded-full border-white/5 bg-white/5 text-[10px] font-black uppercase tracking-[0.2em] py-8 hover:bg-white/10 hover:text-primary transition-all gap-4 ios-shadow">
                 <Smartphone className="h-5 w-5" />
                 Get GloboRate Pro on your Phone
               </Button>
             </DialogTrigger>
-            <DialogContent className="bg-black/90 backdrop-blur-2xl border-white/10 rounded-[3.5rem] max-w-[90vw] sm:max-w-md ios-shadow">
+            <DialogContent className="bg-black/95 backdrop-blur-3xl border-white/10 rounded-[3.5rem] max-w-[90vw] sm:max-w-md ios-shadow">
                <DialogHeader className="pt-4">
                 <DialogTitle className="text-2xl font-black text-white flex items-center gap-3">
                   <div className="bubble-icon p-3">
