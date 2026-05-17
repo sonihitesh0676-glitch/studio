@@ -54,8 +54,8 @@ export function CurrencyCalculator() {
 
   return (
     <div className="w-full max-w-md mx-auto space-y-10">
-      <div className="bg-card rounded-[4rem] overflow-hidden ios-shadow animate-slide-up">
-        <div className="ios-display min-h-[280px] bg-gradient-to-b from-black/60 to-transparent">
+      <div className="bg-white rounded-[4rem] overflow-hidden ios-shadow animate-slide-up border border-slate-100">
+        <div className="ios-display min-h-[280px] bg-gradient-to-b from-slate-50 to-white">
           <div className="w-full flex justify-between items-center mb-auto pt-2">
              <div className="flex items-center gap-3">
                 <div className="status-pulse">
@@ -64,7 +64,7 @@ export function CurrencyCalculator() {
                 </div>
                 <div className="flex flex-col items-start">
                   <span className="text-[10px] font-black text-primary uppercase tracking-[0.25em]">Live Market Data</span>
-                  <span className="text-[11px] font-medium text-muted-foreground tabular-nums">
+                  <span className="text-[11px] font-medium text-slate-400 tabular-nums">
                     Updated {lastUpdated || "--:--"}
                   </span>
                 </div>
@@ -73,7 +73,7 @@ export function CurrencyCalculator() {
                 variant="ghost" 
                 size="icon" 
                 onClick={() => setDisplayValue("0")} 
-                className="rounded-full text-muted-foreground hover:text-white hover:bg-white/10 transition-transform active:rotate-180 duration-500"
+                className="rounded-full text-slate-300 hover:text-primary hover:bg-primary/5 transition-transform active:rotate-180 duration-500"
               >
                 <RotateCcw className="h-4 w-4" />
              </Button>
@@ -81,27 +81,27 @@ export function CurrencyCalculator() {
           
           <div className="space-y-4 mt-8 pb-4">
             <div className="flex items-baseline justify-end gap-2">
-              <span className="text-xl font-medium text-muted-foreground/50">{from.symbol}</span>
+              <span className="text-xl font-medium text-slate-300">{from.symbol}</span>
               <div className="text-7xl md:text-8xl font-extralight tracking-tighter tabular-nums text-primary overflow-hidden text-ellipsis">
                 {displayValue}
               </div>
             </div>
-            <div className="text-2xl md:text-3xl font-light text-white/40 tracking-tight tabular-nums border-t border-white/5 pt-4">
+            <div className="text-2xl md:text-3xl font-light text-slate-400 tracking-tight tabular-nums border-t border-slate-50 pt-4">
               {formatCurrency(result, to)}
             </div>
           </div>
         </div>
 
-        <div className="px-8 pb-12 pt-8 space-y-10 bg-card/20">
+        <div className="px-8 pb-12 pt-8 space-y-10 bg-slate-50/30">
           <div className="grid grid-cols-[1fr,auto,1fr] items-center gap-6">
             <CurrencyPicker value={from} onChange={setFrom} compact label="Selling" />
             <Button
               variant="secondary"
               size="icon"
-              className="rounded-full h-12 w-12 bg-accent/50 hover:bg-primary hover:text-white transition-all duration-500 hover:rotate-180"
+              className="rounded-full h-12 w-12 bg-white ios-shadow hover:bg-primary hover:text-white transition-all duration-500 hover:rotate-180 border border-slate-100"
               onClick={swap}
             >
-              <ArrowLeftRight className="h-5 w-5" />
+              <ArrowLeftRight className="h-5 w-5 text-slate-600 group-hover:text-white" />
             </Button>
             <CurrencyPicker value={to} onChange={setTo} compact label="Buying" />
           </div>
@@ -111,20 +111,20 @@ export function CurrencyCalculator() {
               <button
                 key={num}
                 onClick={() => handleKeyPress(num.toString())}
-                className="ios-keypad-btn bg-white/5 text-white/50"
+                className="ios-keypad-btn bg-white text-slate-400 ios-shadow border-slate-50"
               >
                 {num}
               </button>
             ))}
             <button
               onClick={() => handleKeyPress("0")}
-              className="ios-keypad-btn bg-white/5 text-white/50 col-span-2 rounded-[3rem] aspect-auto px-10 justify-start"
+              className="ios-keypad-btn bg-white text-slate-400 ios-shadow border-slate-50 col-span-2 rounded-[3rem] aspect-auto px-10 justify-start"
             >
               0
             </button>
             <button
               onClick={() => handleKeyPress(".")}
-              className="ios-keypad-btn bg-white/5 text-white/50"
+              className="ios-keypad-btn bg-white text-slate-400 ios-shadow border-slate-50"
             >
               .
             </button>
@@ -132,12 +132,12 @@ export function CurrencyCalculator() {
             <div className="col-start-4 row-start-1 row-span-4 flex flex-col gap-6">
                <button
                   onClick={() => handleKeyPress("backspace")}
-                  className="ios-keypad-btn bg-white/10 text-white/70"
+                  className="ios-keypad-btn bg-slate-100 text-slate-600 border-slate-200"
                 >
                   <Delete className="h-7 w-7" />
                 </button>
                 <button
-                  className="ios-keypad-btn bg-primary text-primary-foreground flex-[2] rounded-[3.5rem] bubble-glow"
+                  className="ios-keypad-btn bg-primary text-white flex-[2] rounded-[3.5rem] bubble-glow"
                 >
                   <Zap className="h-8 w-8 fill-current opacity-80" />
                 </button>

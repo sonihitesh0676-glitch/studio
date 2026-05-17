@@ -4,24 +4,24 @@
 
 @layer base {
   :root {
-    --background: 240 10% 4%;
-    --foreground: 0 0% 100%;
-    --card: 240 10% 8%;
-    --card-foreground: 0 0% 100%;
-    --popover: 240 10% 6%;
-    --popover-foreground: 0 0% 100%;
+    --background: 0 0% 100%;
+    --foreground: 222 47% 11%;
+    --card: 0 0% 100%;
+    --card-foreground: 222 47% 11%;
+    --popover: 0 0% 100%;
+    --popover-foreground: 222 47% 11%;
     --primary: 199 89% 48%;
     --primary-foreground: 0 0% 100%;
-    --secondary: 240 10% 15%;
-    --secondary-foreground: 0 0% 100%;
-    --muted: 240 10% 12%;
-    --muted-foreground: 240 5% 65%;
-    --accent: 240 10% 20%;
-    --accent-foreground: 0 0% 100%;
+    --secondary: 210 40% 96%;
+    --secondary-foreground: 222 47% 11%;
+    --muted: 210 40% 96%;
+    --muted-foreground: 215 16% 47%;
+    --accent: 210 40% 96%;
+    --accent-foreground: 222 47% 11%;
     --destructive: 0 84% 60%;
-    --destructive-foreground: 0 0% 100%;
-    --border: 240 10% 15%;
-    --input: 240 10% 15%;
+    --destructive-foreground: 210 40% 98%;
+    --border: 214 32% 91%;
+    --input: 214 32% 91%;
     --ring: 199 89% 48%;
     --radius: 2.5rem;
   }
@@ -38,11 +38,11 @@
 }
 
 .ios-shadow {
-  box-shadow: 0 20px 50px rgba(0, 0, 0, 0.5), 0 0 0 1px rgba(255, 255, 255, 0.05);
+  box-shadow: 0 20px 50px rgba(0, 0, 0, 0.08), 0 0 0 1px rgba(0, 0, 0, 0.02);
 }
 
 .ios-keypad-btn {
-  @apply aspect-square rounded-full flex items-center justify-center text-4xl font-light transition-all active:scale-90 active:brightness-125 hover:bg-white/10 select-none backdrop-blur-md border border-white/5;
+  @apply aspect-square rounded-full flex items-center justify-center text-4xl font-light transition-all active:scale-90 active:brightness-95 hover:bg-black/5 select-none backdrop-blur-md border border-black/5;
 }
 
 .ios-display {
@@ -50,7 +50,7 @@
 }
 
 .glass-panel {
-  @apply bg-card/40 backdrop-blur-2xl border border-white/10;
+  @apply bg-white/40 backdrop-blur-2xl border border-black/5;
 }
 
 .status-pulse {
@@ -70,7 +70,7 @@
 }
 
 .bubble-glow {
-  box-shadow: 0 0 20px rgba(0, 163, 255, 0.2), inset 0 0 10px rgba(0, 163, 255, 0.1);
+  box-shadow: 0 0 20px rgba(0, 163, 255, 0.1), inset 0 0 10px rgba(0, 163, 255, 0.05);
 }
 
 ::-webkit-scrollbar {
