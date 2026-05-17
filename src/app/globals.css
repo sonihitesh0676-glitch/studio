@@ -4,24 +4,24 @@
 
 @layer base {
   :root {
-    --background: 0 0% 100%;
-    --foreground: 222 47% 11%;
-    --card: 0 0% 100%;
-    --card-foreground: 222 47% 11%;
-    --popover: 0 0% 100%;
-    --popover-foreground: 222 47% 11%;
+    --background: 222 47% 4%;
+    --foreground: 210 40% 98%;
+    --card: 222 47% 6%;
+    --card-foreground: 210 40% 98%;
+    --popover: 222 47% 8%;
+    --popover-foreground: 210 40% 98%;
     --primary: 199 89% 48%;
     --primary-foreground: 0 0% 100%;
-    --secondary: 210 40% 96%;
-    --secondary-foreground: 222 47% 11%;
-    --muted: 210 40% 96%;
-    --muted-foreground: 215 16% 47%;
-    --accent: 210 40% 96%;
-    --accent-foreground: 222 47% 11%;
+    --secondary: 222 47% 12%;
+    --secondary-foreground: 210 40% 98%;
+    --muted: 222 47% 15%;
+    --muted-foreground: 215 20% 65%;
+    --accent: 222 47% 20%;
+    --accent-foreground: 210 40% 98%;
     --destructive: 0 84% 60%;
     --destructive-foreground: 210 40% 98%;
-    --border: 214 32% 91%;
-    --input: 214 32% 91%;
+    --border: 222 47% 12%;
+    --input: 222 47% 12%;
     --ring: 199 89% 48%;
     --radius: 2.5rem;
   }
@@ -38,11 +38,11 @@
 }
 
 .ios-shadow {
-  box-shadow: 0 20px 50px rgba(0, 0, 0, 0.08), 0 0 0 1px rgba(0, 0, 0, 0.02);
+  box-shadow: 0 20px 50px rgba(0, 0, 0, 0.4), 0 0 0 1px rgba(255, 255, 255, 0.05);
 }
 
 .ios-keypad-btn {
-  @apply aspect-square rounded-full flex items-center justify-center text-4xl font-light transition-all active:scale-90 active:brightness-95 hover:bg-black/5 select-none backdrop-blur-md border border-black/5;
+  @apply aspect-square rounded-full flex items-center justify-center text-4xl font-light transition-all active:scale-90 active:brightness-125 hover:bg-white/10 select-none backdrop-blur-md border-2 border-white/10;
 }
 
 .ios-display {
@@ -50,7 +50,7 @@
 }
 
 .glass-panel {
-  @apply bg-white/40 backdrop-blur-2xl border border-black/5;
+  @apply bg-white/5 backdrop-blur-2xl border border-white/10;
 }
 
 .status-pulse {
@@ -66,18 +66,18 @@
 }
 
 .bubble-icon {
-  @apply flex items-center justify-center rounded-full bg-primary/10 border border-primary/20 bubble-glow transition-all hover:scale-110;
+  @apply flex items-center justify-center rounded-full bg-primary/20 border-2 border-primary/40 bubble-glow transition-all hover:scale-110 active:scale-95;
 }
 
 .bubble-glow {
-  box-shadow: 0 0 20px rgba(0, 163, 255, 0.1), inset 0 0 10px rgba(0, 163, 255, 0.05);
+  box-shadow: 0 0 25px rgba(0, 163, 255, 0.2), inset 0 0 15px rgba(0, 163, 255, 0.1);
 }
 
 ::-webkit-scrollbar {
   width: 4px;
 }
 ::-webkit-scrollbar-thumb {
-  @apply bg-muted/50 rounded-full;
+  @apply bg-white/10 rounded-full;
 }
 
 @keyframes slide-up {
