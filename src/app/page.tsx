@@ -2,7 +2,7 @@
 
 import { useState, useEffect } from "react";
 import { CurrencyCalculator } from "@/components/CurrencyCalculator";
-import { Info, Smartphone, X, Shield, Globe2 } from "lucide-react";
+import { Smartphone, Globe2, Shield } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import {
   Dialog,
@@ -99,7 +99,6 @@ export default function Home() {
       </header>
 
       <div className="w-full max-w-md relative">
-        {/* Subtle background glow */}
         <div className="absolute -top-24 left-1/2 -translate-x-1/2 w-72 h-72 bg-primary/10 blur-[100px] rounded-full -z-10" />
         <CurrencyCalculator />
       </div>

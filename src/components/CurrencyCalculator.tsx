@@ -6,11 +6,10 @@ import { CurrencyPicker } from "./CurrencyPicker";
 import { ArrowLeftRight, Delete, RotateCcw, Zap } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { MarketInsights } from "./MarketInsights";
-import { cn } from "@/lib/utils";
 
 export function CurrencyCalculator() {
-  const [from, setFrom] = useState<CurrencyInfo>(CURRENCIES[0]); // USD
-  const [to, setTo] = useState<CurrencyInfo>(CURRENCIES[1]); // EUR
+  const [from, setFrom] = useState<CurrencyInfo>(CURRENCIES[0]);
+  const [to, setTo] = useState<CurrencyInfo>(CURRENCIES[1]);
   const [displayValue, setDisplayValue] = useState<string>("1000");
   const [result, setResult] = useState<number>(0);
   const [lastUpdated, setLastUpdated] = useState<string>("");
@@ -42,7 +41,6 @@ export function CurrencyCalculator() {
       return;
     }
     
-    // Limit display length to avoid overflow
     if (displayValue.length > 10) return;
 
     setDisplayValue(prev => prev === "0" ? key : prev + key);
@@ -57,7 +55,6 @@ export function CurrencyCalculator() {
   return (
     <div className="w-full max-w-md mx-auto space-y-10">
       <div className="bg-card rounded-[4rem] overflow-hidden ios-shadow animate-slide-up">
-        {/* Display Area */}
         <div className="ios-display min-h-[280px] bg-gradient-to-b from-black/60 to-transparent">
           <div className="w-full flex justify-between items-center mb-auto pt-2">
              <div className="flex items-center gap-3">
@@ -68,7 +65,7 @@ export function CurrencyCalculator() {
                 <div className="flex flex-col items-start">
                   <span className="text-[10px] font-black text-primary uppercase tracking-[0.25em]">Live Market Data</span>
                   <span className="text-[11px] font-medium text-muted-foreground tabular-nums">
-                    Updated {lastUpdated}
+                    Updated {lastUpdated || "--:--"}
                   </span>
                 </div>
              </div>
@@ -95,7 +92,6 @@ export function CurrencyCalculator() {
           </div>
         </div>
 
-        {/* Controls and Keypad */}
         <div className="px-8 pb-12 pt-8 space-y-10 bg-card">
           <div className="grid grid-cols-[1fr,auto,1fr] items-center gap-6">
             <CurrencyPicker value={from} onChange={setFrom} compact label="Selling" />
@@ -110,7 +106,6 @@ export function CurrencyCalculator() {
             <CurrencyPicker value={to} onChange={setTo} compact label="Buying" />
           </div>
 
-          {/* iOS Keypad Grid */}
           <div className="grid grid-cols-4 gap-x-5 gap-y-6">
             {[7, 8, 9, 4, 5, 6, 1, 2, 3].map((num) => (
               <button
