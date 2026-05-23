@@ -15,6 +15,7 @@ export function CurrencyCalculator() {
   const [lastUpdated, setLastUpdated] = useState<string>("");
 
   useEffect(() => {
+    // Ensuring hydration safety by setting time only on client mount
     setLastUpdated(new Date().toLocaleTimeString([], { hour: '2-digit', minute: '2-digit' }));
   }, []);
 
